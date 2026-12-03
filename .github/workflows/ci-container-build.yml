@@ -70,7 +70,7 @@ jobs:
       contents: read
       security-events: write # Trivy findings to code scanning
       issues: write # build-failed issue, outside pull requests
-    uses: jay-withers/workflows/.github/workflows/docker.yml@ca86e90ed1f90f0afae1c2f2fc5a20c3a2115287 # v1.35.0
+    uses: jay-withers/workflows/.github/workflows/docker.yml@db4b8713dc9d20793f5f205e28b2968cf2801cae # v1.42.1
     with:
       images: |
         [{"name": "marketagent", "context": "apps/marketagent", "python": "python"},
