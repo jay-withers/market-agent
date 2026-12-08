@@ -618,7 +618,6 @@ scripts/
   Set-KeyVaultSecrets.ps1       # prompts for the Key Vault values
   check-tf-standards.sh         # enforces the file-layout convention
   tflint-per-env.sh  checkov-per-env.sh
-  hadolint.sh                   # wraps hadolint, resolving DOCKER_HOST first
   render-icons.py               # the dashboard's app icons
 docs/
   infrastructure.md  application.md  operations.md  # the reasoning behind CLAUDE.md's rules
