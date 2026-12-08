@@ -14,7 +14,7 @@
 # copies the whole virtualenv, and a venv is bound to the exact minor version
 # that created it. See jay-withers/gym-log's Dockerfile for the outage that
 # taught this.
-FROM ghcr.io/jay-withers/dev-containers/python-app-builder:v0.25.50@sha256:43f94f0a673aa765dbd27ddb7e9e2faa760e5586e240695d4ff877305bf206e2 AS builder
+FROM ghcr.io/jay-withers/dev-containers/python-app-builder:v0.25.51@sha256:37bc401acb34bbf2cd121a35329521d6055cdffa61a7e39eec96bc24e0b69be6 AS builder
 
 # python-app already sets this; restated because the relative COPYs below
 # depend on it, and hadolint cannot see a WORKDIR set by the parent image.
