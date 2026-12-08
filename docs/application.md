@@ -761,7 +761,7 @@ user before the container starts without being able to read the image's
 
 Dockerfiles are linted by the hadolint binary pinned in `mise.toml` (the
 upstream hook's `id: hadolint`), **not** through Docker. The `hadolint-docker`
-hook, and the `scripts/hadolint.sh` wrapper that replaced it, both needed a
+hook, and the local wrapper script that replaced it, both needed a
 reachable Docker daemon, so a missing `DOCKER_HOST` or a stopped Docker
 Desktop failed lint for every commit, and Claude Code's Bash sandbox (which
 blocks the Docker socket) could not lint at all.
