@@ -759,13 +759,12 @@ hadolint's DL3066, and a runtime enforcing `runAsNonRoot` has to resolve the
 user before the container starts without being able to read the image's
 `/etc/passwd`.
 
-Dockerfiles are linted by the local `scripts/hadolint.sh`, **not** the upstream
-`hadolint-docker` hook. That hook calls `docker system info`, which fails
-whenever `DOCKER_HOST` is unset — and pre-commit invoked from `git commit`
-inherits a non-login shell, where `/etc/profile.d/10-docker-host.sh` has not
-run. It blocked a commit with a wall of JSON on nothing more than how the shell
-was started. The wrapper resolves the socket the same way that profile snippet
-does, then fails loudly if the daemon is still unreachable.
+Dockerfiles are linted by the hadolint binary pinned in `mise.toml` (the
+upstream hook's `id: hadolint`), **not** through Docker. The `hadolint-docker`
+hook, and the `scripts/hadolint.sh` wrapper that replaced it, both needed a
+reachable Docker daemon, so a missing `DOCKER_HOST` or a stopped Docker
+Desktop failed lint for every commit, and Claude Code's Bash sandbox (which
+blocks the Docker socket) could not lint at all.
 
 **`actionlint` runs shellcheck over every `run:` block — but only if the
 shellcheck binary is on `PATH`, and silently skips it otherwise.** No warning
