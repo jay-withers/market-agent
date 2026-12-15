@@ -324,7 +324,7 @@ Anything that doesn't touch state must initialise with `-backend=false`, or the
 partial configuration prompts for the missing values (and fails outright under
 `-input=false`, as in CI).
 
-The storage account (`sttfsharedjw`) is shared across repositories, with **one
+The storage account (`sttfsharedjw2`) is shared across repositories, with **one
 container per repository** — this one uses `market-agent`. github-repos creates
 it (this repo's `state_consumers` entry), along with the pipeline identity and
 `rg-marketagent-dev`. Don't create it by hand: github-repos would then need an
