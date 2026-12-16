@@ -41,7 +41,7 @@ wheels = [
 [[package]]
 name = "appkit"
 version = "0.0.0"
-source = { git = "https://github.com/jay-withers/appkit?tag=v0.8.17#d71f9b0905e6dd401875ec171a847a8527ca52b1" }
+source = { git = "https://github.com/jay-withers/appkit?tag=v0.9.5#4efc2cfb3cce9a96696be65b52c2f4d53b5787e3" }
 
 [package.optional-dependencies]
 azure = [
@@ -997,7 +997,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "appkit", extras = ["azure"], git = "https://github.com/jay-withers/appkit?tag=v0.8.17" },
+    { name = "appkit", extras = ["azure"], git = "https://github.com/jay-withers/appkit?tag=v0.9.5" },
     { name = "azure-monitor-opentelemetry", specifier = ">=1.6" },
     { name = "azure-storage-blob", specifier = ">=12.31.1" },
     { name = "duckdb", specifier = ">=2.0.0" },
