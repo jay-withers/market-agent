@@ -14,7 +14,7 @@
 # copies the whole virtualenv, and a venv is bound to the exact minor version
 # that created it. See jay-withers/gym-log's Dockerfile for the outage that
 # taught this.
-FROM ghcr.io/jay-withers/dev-containers/python-app-builder:v0.25.96@sha256:3c03e452bb4379f68211da46a1df833cd8c18c8c76122e915a5cc43d72f0b4cf AS builder
+FROM ghcr.io/jay-withers/dev-containers/python-app-builder:v0.25.97@sha256:5a5878b2d014f02ef72398b7070b42d5d41baaf2de16e9073917635e060c8c6a AS builder
 
 # python-app already sets this; restated because the relative COPYs below
 # depend on it, and hadolint cannot see a WORKDIR set by the parent image.
@@ -37,7 +37,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 
 # Brings /app/.venv/bin on PATH and WORKDIR /app.
-FROM ghcr.io/jay-withers/dev-containers/python-app:v0.25.96@sha256:c330ed018515bf789c36bf721169ba59a8d04eec417a631656909f39aeac4aa6
+FROM ghcr.io/jay-withers/dev-containers/python-app:v0.25.97@sha256:0a837e6c0262b2390a6b4433d13d3bf62a5c67a310d546dc6fc185784bd8d18e
 
 # This label is what connects the pushed package to this repository, and the
 # connection is what gives a workflow's GITHUB_TOKEN write access to it. Both
