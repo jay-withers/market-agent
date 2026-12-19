@@ -38,7 +38,7 @@ jobs:
     # The reusable workflow runs unfiltered by path, which is deliberate: the
     # suite takes seconds, and a required check skipped by a path filter never
     # reports, blocking a pull request rather than passing it.
-    uses: jay-withers/workflows/.github/workflows/python.yml@749fac843a799004310d73bd08b6d663046ad08e # v1.42.5
+    uses: jay-withers/workflows/.github/workflows/python.yml@01ba84d8c68676cc1a6f3619f50d028be02c1084 # v1.48.0
     with:
       working-directory: apps/marketagent
       extras: dev
