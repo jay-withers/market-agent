@@ -6,7 +6,7 @@
 # Note prd is planned in CI but not currently applied — see "Environments" in
 # the README. "Production" here still means paper trading only.
 resource_group_name  = "rg-tfstate-shared"
-storage_account_name = "sttfsharedjw"
+storage_account_name = "sttfsharedjw2"
 container_name       = "market-agent"
 key                  = "prd.terraform.tfstate"
 
