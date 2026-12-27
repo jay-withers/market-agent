@@ -6,7 +6,7 @@
 # Note stg is planned in CI but not currently applied — see "Environments" in
 # the README.
 resource_group_name  = "rg-tfstate-shared"
-storage_account_name = "sttfsharedjw"
+storage_account_name = "sttfsharedjw2"
 container_name       = "market-agent"
 key                  = "stg.terraform.tfstate"
 

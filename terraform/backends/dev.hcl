@@ -7,7 +7,7 @@
 # see "Terraform state" in the README — and storage account names are globally
 # unique, so the name below must be changed to whatever you created.
 resource_group_name  = "rg-tfstate-shared"
-storage_account_name = "sttfsharedjw"
+storage_account_name = "sttfsharedjw2"
 container_name       = "market-agent"
 key                  = "dev.terraform.tfstate"
 
