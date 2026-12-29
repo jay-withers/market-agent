@@ -51,9 +51,10 @@ jobs:
       id-token: write
       contents: read
       pull-requests: write # the plan comment
-    uses: jay-withers/workflows/.github/workflows/terraform-deploy.yml@9bf46d1ac2bd0585da0485290c74934cbf2c11cd # v1.48.3
+    uses: jay-withers/workflows/.github/workflows/terraform-deploy.yml@d35a9bf19743a722fe716475c3eded689e502e41 # v1.51.2
     with:
       environment: dev
+    secrets: inherit
 
   # Required status check for the plan job. The shared workflow's own gate
   # ("terraform / Terraform") covers only what runs inside it, so plan needs an

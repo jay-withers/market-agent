@@ -9,13 +9,14 @@ variable "environment" {
 }
 
 variable "key_vault_administrator_object_ids" {
-  description = "Entra object IDs granted `Key Vault Secrets Officer`, so they can populate secret values. Listed explicitly rather than taken from whoever runs `terraform apply`, because cd-terraform applies as the pipeline identity. Not committed: CI reads it from the TF_VAR_KEY_VAULT_ADMINISTRATOR_OBJECT_IDS variable github-repos sets on the `dev` environment; a local plan needs TF_VAR_key_vault_administrator_object_ids exported."
+  description = "Entra object IDs granted `Key Vault Secrets Officer`, so they can populate secret values. Listed explicitly rather than taken from whoever runs `terraform apply`, because cd-terraform applies as the pipeline identity. Not committed: CI reads it from the TF_VAR_KEY_VAULT_ADMINISTRATOR_OBJECT_IDS secret github-repos sets on the `dev` environment; a local plan needs TF_VAR_key_vault_administrator_object_ids exported."
   type        = list(string)
 }
 
 variable "alert_email_address" {
-  description = "Address added to the alert action group as an email receiver, alongside the ARM role receiver that reaches whoever holds `Owner` on the subscription. Set it empty to send to the Owner role alone. Unlike this, the *summary* recipient stays in Key Vault: it is changed without a redeploy and is read at runtime. Not committed: CI reads it from the TF_VAR_ALERT_EMAIL_ADDRESS variable github-repos sets on the `dev` environment; a local plan needs TF_VAR_alert_email_address exported."
+  description = "Address added to the alert action group as an email receiver, alongside the ARM role receiver that reaches whoever holds `Owner` on the subscription. Set it empty to send to the Owner role alone. Unlike this, the *summary* recipient stays in Key Vault: it is changed without a redeploy and is read at runtime. Not committed: CI reads it from the TF_VAR_ALERT_EMAIL_ADDRESS secret github-repos sets on the `dev` environment; a local plan needs TF_VAR_alert_email_address exported."
   type        = string
+  sensitive   = true
 
   validation {
     # Printable ASCII either side of the `@`, matching the check
