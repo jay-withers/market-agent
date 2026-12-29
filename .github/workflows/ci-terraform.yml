@@ -54,6 +54,7 @@ jobs:
     uses: jay-withers/workflows/.github/workflows/terraform-deploy.yml@d35a9bf19743a722fe716475c3eded689e502e41 # v1.51.2
     with:
       environment: dev
+    secrets: inherit
 
   # Required status check for the plan job. The shared workflow's own gate
   # ("terraform / Terraform") covers only what runs inside it, so plan needs an

@@ -39,9 +39,9 @@ make apply             # terraform init + apply (set ENV=dev|stg|prd, default de
 
 **A local `make plan`/`make apply` needs the operator's values exported.**
 `key_vault_administrator_object_ids` and `alert_email_address` aren't committed: CI reads them from the
-`TF_VAR_*` variables github-repos sets on the `dev` environment. Copy them from
-`gh variable list --env dev`, lower-casing the name after `TF_VAR_`
-(`export TF_VAR_alert_email_address=…`).
+`TF_VAR_*` secrets github-repos sets on the `dev` environment, which GitHub
+doesn't show again. Export your own values, lower-casing the name after
+`TF_VAR_` (`export TF_VAR_alert_email_address=…`).
 
 **The schema ships with the image.** `schema/0NN-*.sql` live inside the
 package, and the first writer to open the database applies any it lacks. On

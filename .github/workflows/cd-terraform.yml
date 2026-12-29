@@ -44,3 +44,4 @@ jobs:
     with:
       environment: dev
       apply: ${{ github.event_name == 'workflow_dispatch' }}
+    secrets: inherit

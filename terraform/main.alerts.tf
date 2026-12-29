@@ -44,10 +44,10 @@ resource "azurerm_monitor_action_group" "this" {
   # than a static block so an empty string means no receiver rather than a
   # receiver with no address.
   dynamic "email_receiver" {
-    for_each = var.alert_email_address == "" ? [] : [var.alert_email_address]
+    for_each = nonsensitive(var.alert_email_address == "") ? [] : ["configured-address"]
     content {
-      name                    = "configured-address"
-      email_address           = email_receiver.value
+      name                    = email_receiver.value
+      email_address           = var.alert_email_address
       use_common_alert_schema = true
     }
   }
